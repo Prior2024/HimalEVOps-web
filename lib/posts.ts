@@ -8,6 +8,27 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+
+{
+  id: "top-cpms-platforms",
+  title: "The Brain Behind EV Charging: Top CPMS Platforms Globally",
+  date: "November 2026",
+  image: "/blog/cpms.jpg",
+  excerpt: "Hardware puts a charger in the ground, but a Charge Point Management System (CPMS) is what turns it into a reliable, revenue-generating network...",
+  content: [
+    "Hardware puts a charger in the ground, but a Charge Point Management System (CPMS) is what turns it into a reliable, revenue-generating network.",
+    "From real-time OCPP diagnostics and dynamic load balancing to roaming and automated billing, software has become the true backbone of global e-mobility.",
+    "Here are five leading CPMS platforms shaping EV charging operations worldwide:",
+    "• AMPECO: A white-label, hardware-agnostic platform adopted by more than 200 charging network operators across 70+ markets, known for its API-first architecture and AI-assisted operational tooling.",
+    "• Driivz (Vontier): Deployed across 35+ countries, Driivz combines large-scale network operations with smart energy management, V2G readiness, and self-healing algorithms for utilities and national CPOs.",
+    "• Monta: One of Europe's fastest-growing charging management platforms, widely recognized for its intuitive driver app, smart load management, and flexible tools for fleets and commercial operators.",
+    "• ChargePoint: A pioneer in North America and Europe offering an integrated cloud-and-hardware ecosystem built for corporate campuses, commercial fleets, and public charging networks.",
+    "• GreenFlux & Virta: Major European software leaders specializing in smart charging, ISO 15118 Plug & Charge, cybersecurity, and cross-network roaming across tens of thousands of charge points.",
+    "As networks scale across diverse hardware brands and grid conditions, open standards like OCPP and OCPI—paired with strong backend intelligence—are what separate thriving operators from struggling ones.",
+    "Which feature matters most in a CPMS platform—hardware-agnostic OCPP support, smart energy load balancing, or automated fault recovery?"
+  ]
+},
+
   {
     id: "platform-launch",
     title: "HimalEVOps is Officially Live Soon",
@@ -46,4 +67,5 @@ export const blogPosts: BlogPost[] = [
       "As we look back, the evolution from noisy, polluting diesel tempos to today's silent, zero-emission EVs is remarkable. The early challenges of infrastructure and maintenance are the exact challenges HimalEVOps is built to solve today. We are proud to be part of the next chapter of Nepal's electric story."
     ]
   }
+
 ];

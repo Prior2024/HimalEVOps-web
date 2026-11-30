@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { blogPosts } from "../../lib/posts";
+import { blogPosts } from "@/lib/posts";
 
 
 // FORCE NEXT.JS TO ALWAYS FETCH FRESH DATA

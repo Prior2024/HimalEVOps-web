@@ -8,21 +8,54 @@ import WhatsAppButton from "./components/WhatsAppButton";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
-export const metadata: Metadata = {
+
+ export const metadata: Metadata = {
   metadataBase: new URL('https://himalevops.vercel.app'),
   title: {
-    default: "HimalEVOps | EV Charging Monitoring & Fault Response Nepal",
+    default: "HimalEVOps | #1 EV Charging Monitoring & Fault Response in Nepal",
     template: "%s | HimalEVOps"
   },
-  description: "Nepal's premier 24/7 remote monitoring, fault detection, and troubleshooting service for EV charging stations. Keep your network online with OCPP 1.6J experts.",
-  keywords: ["EV charging Nepal", "EV charger monitoring", "OCPP Nepal", "EV operations Kathmandu", "remote EV troubleshooting", "HimalEVOps"],
-  authors: [{ name: "HimalEVOps" }],
+  description: "Nepal's premier 24/7 remote monitoring for EV charging stations. We troubleshoot OCPP errors, resolve charger downtime, and support drivers across Nepal. Keep your network online.",
   
-  // GOOGLE SEARCH CONSOLE VERIFICATION
+  keywords: [
+    // Core Local Keywords (High Intent)
+    "EV charging Nepal", 
+    "EV charger monitoring Nepal", 
+    "EV charging station Kathmandu", 
+    "EV infrastructure Nepal",
+    "Nepal EV network",
+    
+    // Technical B2B Keywords (For operators)
+    "OCPP Nepal", 
+    "OCPP 1.6J monitoring", 
+    "remote EV troubleshooting", 
+    "EV charger fault response",
+    "CSMS Nepal",
+    "CPMS Nepal",
+    
+    // Vehicle Specific (To capture car owners looking for help)
+    "BYD Atto 3 charging error Nepal",
+    "Tata Nexon EV charging fault Nepal",
+    "MG ZS EV charging issue",
+    "Wuling Air EV charging problems",
+    
+    // Charger Specific (To capture operators searching for hardware fixes)
+    "Star Charge error codes",
+    "Wanbang charger troubleshooting",
+    "EV charger offline error Nepal",
+    "ConnectorLockFailure fix",
+    
+    // General/Brand
+    "HimalEVOps",
+    "EV charging help Nepal",
+    "electric vehicle support Nepal"
+  ],
+  
+  authors: [{ name: "HimalEVOps" }],
   verification: {
     google: "FTTevrNpYYimVAnQYU-3Arc44ZFzTuZRlaN9eJ1L3_o",
   },
-
+  
   openGraph: {
     title: "HimalEVOps | Keep Your EV Chargers Online. Always.",
     description: "Nepal's premier remote operations center for EV charging infrastructure. 24/7 monitoring, fault alerts, and remote troubleshooting.",

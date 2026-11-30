@@ -3,9 +3,6 @@ import Link from "next/link";
 import { blogPosts } from "@/lib/posts";
 
 
-// FORCE NEXT.JS TO ALWAYS FETCH FRESH DATA
-export const dynamic = 'force-dynamic';
-
 
 export default function BlogPage() {
   return (

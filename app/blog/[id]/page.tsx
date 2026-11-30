@@ -1,13 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { blogPosts } from "../../../lib/posts";
+import { blogPosts } from "@/lib/posts";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
-// 1. TELL NEXT.JS WHICH POSTS EXIST BEFORE BUILDING
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
     id: post.id,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const post = blogPosts.find((p) => p.id === resolvedParams.id);
+
+  if (!post) return { title: "Post Not Found" };
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [{ url: post.image }],
+    },
+  };
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ id: string }> }) {
@@ -34,7 +51,7 @@ export default async function BlogPost({ params }: { params: Promise<{ id: strin
       </div>
 
       <div className="prose prose-invert prose-lg max-w-none text-gray-300 space-y-6">
-        {post.content.map((paragraph, index) => (
+        {post.content.map((paragraph: string, index: number) => (
           <p key={index} className="leading-relaxed">{paragraph}</p>
         ))}
       </div>

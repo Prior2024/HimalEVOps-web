@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   description: "Nepal's premier 24/7 remote monitoring, fault detection, and troubleshooting service for EV charging stations. Keep your network online with OCPP 1.6J experts.",
   keywords: ["EV charging Nepal", "EV charger monitoring", "OCPP Nepal", "EV operations Kathmandu", "remote EV troubleshooting", "HimalEVOps"],
   authors: [{ name: "HimalEVOps" }],
+  
+  // GOOGLE SEARCH CONSOLE VERIFICATION
+  verification: {
+    google: "FTTevrNpYYimVAnQYU-3Arc44ZFzTuZRlaN9eJ1L3_o",
+  },
+
   openGraph: {
     title: "HimalEVOps | Keep Your EV Chargers Online. Always.",
     description: "Nepal's premier remote operations center for EV charging infrastructure. 24/7 monitoring, fault alerts, and remote troubleshooting.",
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "HimalEVOps",
     images: [
       {
-        url: "/hero-bg.jpg", // We use your hero image as the preview!
+        url: "/hero-bg.jpg",
         width: 1200,
         height: 630,
         alt: "HimalEVOps - Nepal EV Monitoring",
@@ -51,7 +57,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-[#050814] text-white flex flex-col min-h-screen`}>
         
-                {/* Structured Data for Google Search */}
+        {/* Structured Data for Google Search */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -64,25 +70,24 @@ export default function RootLayout({
               "logo": "https://himalevops.vercel.app/logo.png",
               "image": "https://himalevops.vercel.app/hero-bg.jpg",
               "telephone": "+9779825362019",
-              "email": "hello@himelevops.com",
+              "email": "himalevops@outlook.com",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Kathmandu",
-                "postalCode": "44600", // <--- Fixed this
+                "postalCode": "44600",
                 "addressCountry": "NP"
               },
               "sameAs": [
-                "https://www.linkedin.com/company/himelevops"
+                "https://www.linkedin.com/company/himalevops"
               ]
             })
           }}
         />
 
-
         <Navbar />
         
         <main className="flex-grow pt-10">
-          {/* Global Live Ticker (Moved here so it shows on every page) */}
+          {/* Global Live Ticker */}
           <div className="fixed top-24 w-full bg-[#0A0E1A] border-b border-white/10 py-2 overflow-hidden z-40 flex items-center">
             <div className="flex whitespace-nowrap animate-marquee">
               {[...Array(2)].map((_, i) => (

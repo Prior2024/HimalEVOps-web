@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://himelevops-core.onrender.com/api/:path*",
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },

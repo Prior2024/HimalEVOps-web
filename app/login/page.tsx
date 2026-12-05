@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-    const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
@@ -34,7 +34,6 @@ export default function LoginPage() {
         localStorage.setItem("user", JSON.stringify(data.user));
         router.push("/dashboard");
       } else {
-        // This will now show the exact error from the backend
         setError(data.detail || "Invalid credentials");
         setLoading(false);
       }
@@ -43,8 +42,6 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
-
-  
 
   return (
     <div className="min-h-screen bg-[#050814] flex items-center justify-center relative overflow-hidden px-6">

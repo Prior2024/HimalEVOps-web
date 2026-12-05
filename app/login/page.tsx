@@ -20,28 +20,31 @@ export default function LoginPage() {
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000'}/api/auth/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        // 1. Save the token securely
         localStorage.setItem("token", data.access_token);
         localStorage.setItem("user", JSON.stringify(data.user));
-        
-        // 2. Redirect to dashboard
         router.push("/dashboard");
       } else {
+        // This will now show the exact error from the backend
         setError(data.detail || "Invalid credentials");
         setLoading(false);
       }
     } catch (err) {
-      setError("Cannot connect to backend server.");
+      setError("Cannot connect to backend server. Please try again.");
       setLoading(false);
     }
   };
+
+  
 
   return (
     <div className="min-h-screen bg-[#050814] flex items-center justify-center relative overflow-hidden px-6">

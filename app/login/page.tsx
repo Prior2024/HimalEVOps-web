@@ -19,14 +19,14 @@ export default function LoginPage() {
 
     try {
       // Direct connection to the Live Render Backend
-      const response = await fetch(`https://himelevops-core.onrender.com/api/auth/login`, {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({ email, password }),
-      });
+    const response = await fetch(`https://himelevops-core.onrender.com/api/auth/login`, {
+  method: "POST",
+  headers: { 
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  body: JSON.stringify({ email, password }),
+});
 
       const data = await response.json();
 

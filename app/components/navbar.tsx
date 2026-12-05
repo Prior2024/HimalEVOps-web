@@ -52,7 +52,7 @@ function NavbarContent() {
 
         {/* DESKTOP LOGIN BUTTON */}
         <div className="hidden md:block">
-          <Link href="/dashboard">
+          <Link href="/login">
             <button className="bg-[#DC143C] text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-[#003893] hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_0_20px_rgba(220,20,60,0.4)]">
               Employee Login
             </button>

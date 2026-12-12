@@ -55,32 +55,49 @@ const [aiLoading, setAiLoading] = useState(false);
     }
   };
 
-  const handleAiChat = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!chatMessage.trim()) return;
-  
-  const newHistory = [...chatHistory, { role: "user", text: chatMessage }];
-  setChatHistory(newHistory);
-  setChatMessage("");
-  setAiLoading(true);
+    const handleAiChat = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chatMessage.trim()) return;
+    
+    const newHistory = [...chatHistory, { role: "user", text: chatMessage }];
+    setChatHistory(newHistory);
+    setChatMessage("");
+    setAiLoading(true);
 
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/ai/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        message: chatMessage,
-        context: searchResult ? `Charger: ${searchResult.model}, Error: ${searchResult.error_code}` : ""
-      }),
-    });
-    const data = await res.json();
-    setChatHistory([...newHistory, { role: "ai", text: data.response }]);
-  } catch (err) {
-    setChatHistory([...newHistory, { role: "ai", text: "Failed to connect to AI." }]);
-  } finally {
-    setAiLoading(false);
-  }
-};
+    try {
+      // We add a 60 second timeout for Render's cold start
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 60000);
+
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/ai/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          message: chatMessage,
+          context: searchResult ? `Charger: ${searchResult.model}, Error: ${searchResult.error_code}` : ""
+        }),
+        signal: controller.signal
+      });
+      
+      
+      clearTimeout(timeoutId);
+      const data = await res.json();
+      
+      if (!res.ok) {
+        throw new Error(data.detail || "AI Server Error");
+      }
+      
+      setChatHistory([...newHistory, { role: "ai", text: data.response }]);
+    } catch (err: any) {
+      const errorMsg = err.name === 'AbortError' 
+        ? "Server is waking up from sleep. Please try again in 1 minute." 
+        : err.message || "Failed to connect to AI.";
+        
+      setChatHistory([...newHistory, { role: "ai", text: `⚠️ ${errorMsg}` }]);
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   return (
     <div className="max-w-4xl mx-auto">

@@ -1,80 +1,124 @@
 "use client";
+
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "./AuthGuard";
+import { useState, useEffect } from "react";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const [userRole, setUserRole] = useState("agent");
+  const [userName, setUserName] = useState("Agent");
   const pathname = usePathname();
+  const router = useRouter();
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+
+  useEffect(() => {
+    try {
+      const userStr = localStorage.getItem("user");
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        setUserRole(user.role || "agent");
+        setUserName(user.name || "Agent");
+      }
+    } catch (err) {
+      console.error("Failed to parse user data");
+    }
+  }, []);
 
   const menuItems = [
-    { name: "Overview", path: "/dashboard", icon: "🏠" },
-    { name: "Error Lookup", path: "/dashboard/errors", icon: "🔍" },
-    { name: "Charger Network", path: "/dashboard/network", icon: "🔌" },
-    { name: "Tickets", path: "/dashboard/tickets", icon: "🎫" },
-    { name: "Admin Settings", path: "/dashboard/admin", icon: "⚙️" },
+    { name: "Overview", path: "/dashboard", icon: "🏠", role: "all" },
+    { name: "Error Lookup", path: "/dashboard/errors", icon: "🔍", role: "all" },
+    { name: "Charger Network", path: "/dashboard/network", icon: "🔌", role: "all" },
+    { name: "Tickets", path: "/dashboard/tickets", icon: "🎫", role: "all" },
+    { name: "Admin Settings", path: "/dashboard/admin", icon: "⚙️", role: "admin" },
   ];
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/login");
+  };
+
   return (
-    <div className="flex h-screen bg-[#050814] text-white overflow-hidden pt-24">
-      
-      {/* SIDEBAR */}
-      <aside className="w-64 bg-[#0A0E1A] border-r border-white/10 flex flex-col hidden md:flex relative">
-        {/* Glow effect behind sidebar */}
-        <div className="absolute top-0 left-0 w-full h-32 bg-[#DC143C]/5 blur-[50px] pointer-events-none"></div>
-
-        <div className="h-20 flex items-center px-6 border-b border-white/10 relative z-10">
-          <span className="text-xl font-bold tracking-wider">
-            Himal<span className="text-[#DC143C]">EV</span>Ops
-          </span>
-        </div>
+    <AuthGuard>
+      <div className="flex h-screen bg-[#050814] text-white overflow-hidden pt-24">
         
-        <nav className="flex-1 p-4 space-y-2 relative z-10">
-          {menuItems.map((item) => {
-            const isActive = pathname === item.path;
-            return (
-              <Link 
-                key={item.name} 
-                href={item.path}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                  isActive 
-                    ? "bg-[#DC143C]/10 text-[#DC143C] font-bold border border-[#DC143C]/30 shadow-[0_0_15px_rgba(220,20,60,0.15)] scale-[1.02]" 
-                    : "text-gray-400 hover:bg-white/5 hover:text-white hover:translate-x-1"
-                }`}
-              >
-                <span className={`${isActive ? "animate-pulse" : ""}`}>{item.icon}</span>
-                {item.name}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* SIDEBAR (Desktop Only) */}
+        <aside className="w-64 bg-[#0A0E1A] border-r border-white/10 flex-col hidden md:flex relative">
+          <div className="absolute top-0 left-0 w-full h-32 bg-[#DC143C]/5 blur-[50px] pointer-events-none"></div>
 
-        <div className="p-4 border-t border-white/10 relative z-10">
-          <button className="w-full py-3 bg-white/5 rounded-xl text-sm font-bold text-gray-400 hover:text-white hover:bg-[#DC143C] hover:shadow-[0_0_20px_rgba(220,20,60,0.4)] transition-all duration-300 active:scale-95">
-            Logout
-          </button>
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT AREA */}
-      <main className="flex-1 flex flex-col overflow-hidden relative">
-        {/* Subtle background glow for main area */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#003893]/10 blur-[120px] rounded-full pointer-events-none"></div>
-
-        {/* TOP BAR */}
-        <header className="h-20 bg-[#0A0E1A]/80 backdrop-blur-md border-b border-white/10 flex items-center justify-between px-8 relative z-10">
-          <h1 className="text-xl font-bold text-white tracking-wide">Employee Workspace</h1>
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-400">Agent: Prior A.</span>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#DC143C] to-[#003893] flex items-center justify-center font-bold shadow-lg cursor-pointer hover:scale-105 transition-transform">
-              P
-            </div>
+          <div className="h-20 flex items-center px-6 border-b border-white/10 relative z-10">
+            <span className="text-xl font-bold tracking-wider">
+              Himal<span className="text-[#DC143C]">EV</span>Ops
+            </span>
           </div>
-        </header>
+          
+          <nav className="flex-1 p-4 space-y-2 relative z-10">
+            {menuItems
+              .filter((item) => item.role === "all" || item.role === userRole)
+              .map((item) => {
+                const isActive = pathname === item.path;
+                return (
+                  <Link 
+                    key={item.name} 
+                    href={item.path}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
+                      isActive 
+                        ? "bg-[#DC143C]/10 text-[#DC143C] font-bold border border-[#DC143C]/30 shadow-[0_0_15px_rgba(220,20,60,0.15)] scale-[1.02]" 
+                        : "text-gray-400 hover:bg-white/5 hover:text-white hover:translate-x-1"
+                    }`}
+                  >
+                    <span className={isActive ? "animate-pulse" : ""}>{item.icon}</span>
+                    {item.name}
+                  </Link>
+                );
+              })}
+          </nav>
+        </aside>
 
-        {/* PAGE CONTENT */}
-        <div className="flex-1 overflow-y-auto p-8 relative z-10">
-          {children}
-        </div>
-      </main>
-    </div>
+        {/* MAIN CONTENT AREA */}
+        <main className="flex-1 flex flex-col overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#003893]/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+          {/* TOP BAR */}
+          <header className="h-20 bg-[#0A0E1A]/80 backdrop-blur-md border-b border-white/10 flex items-center justify-between px-4 md:px-8 relative z-50 shrink-0">
+            <h1 className="text-lg md:text-xl font-bold text-white tracking-wide">Workspace</h1>
+            
+            {/* User Profile Dropdown */}
+            <div className="relative">
+              <button 
+                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                className="flex items-center gap-3 focus:outline-none"
+              >
+                <span className="text-sm text-gray-400 hidden md:block">Agent: {userName}</span>
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#DC143C] to-[#003893] flex items-center justify-center font-bold shadow-lg hover:scale-105 transition-transform">
+                  {userName.charAt(0).toUpperCase()}
+                </div>
+              </button>
+
+              {/* Dropdown Menu */}
+              {showProfileMenu && (
+                <div className="absolute right-0 mt-2 w-48 bg-[#0A0E1A] border border-white/10 rounded-xl shadow-2xl py-2 z-50">
+                  <div className="px-4 py-2 border-b border-white/10 md:hidden">
+                    <p className="text-sm text-gray-400">Agent: {userName}</p>
+                  </div>
+                  <button 
+                    onClick={handleLogout}
+                    className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 transition-colors flex items-center gap-2"
+                  >
+                    🚪 Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          </header>
+
+          {/* PAGE CONTENT */}
+          <div className="flex-1 overflow-y-auto p-4 md:p-8 relative z-10">
+            {children}
+          </div>
+        </main>
+      </div>
+    </AuthGuard>
   );
 }

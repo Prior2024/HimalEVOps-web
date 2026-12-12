@@ -3,6 +3,10 @@
 import { useState, useEffect } from "react";
 
 export default function ErrorLookupPage() {
+  const [chatMessage, setChatMessage] = useState("");
+const [chatHistory, setChatHistory] = useState<{role: string, text: string}[]>([]);
+const [aiLoading, setAiLoading] = useState(false);
+
   const [brands, setBrands] = useState<string[]>([]);
   const [models, setModels] = useState<string[]>([]);
   const [selectedBrand, setSelectedBrand] = useState("");
@@ -50,6 +54,33 @@ export default function ErrorLookupPage() {
       setLoading(false);
     }
   };
+
+  const handleAiChat = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!chatMessage.trim()) return;
+  
+  const newHistory = [...chatHistory, { role: "user", text: chatMessage }];
+  setChatHistory(newHistory);
+  setChatMessage("");
+  setAiLoading(true);
+
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/ai/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ 
+        message: chatMessage,
+        context: searchResult ? `Charger: ${searchResult.model}, Error: ${searchResult.error_code}` : ""
+      }),
+    });
+    const data = await res.json();
+    setChatHistory([...newHistory, { role: "ai", text: data.response }]);
+  } catch (err) {
+    setChatHistory([...newHistory, { role: "ai", text: "Failed to connect to AI." }]);
+  } finally {
+    setAiLoading(false);
+  }
+};
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -168,6 +199,41 @@ export default function ErrorLookupPage() {
           )}
         </div>
       )}
+
+        {/* AI CHAT WIDGET */}
+  <div className="mt-8 bg-[#0A0E1A] border border-white/10 rounded-2xl p-6">
+    <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+      🤖 AI Assistant
+    </h3>
+    
+    <div className="h-48 overflow-y-auto bg-[#050814] rounded-xl p-4 mb-4 space-y-3 border border-white/5">
+      {chatHistory.length === 0 && (
+        <p className="text-gray-500 text-sm text-center mt-16">Ask me anything about this error or general EV troubleshooting.</p>
+      )}
+      {chatHistory.map((msg, idx) => (
+        <div key={idx} className={`text-sm ${msg.role === 'user' ? 'text-right' : 'text-left'}`}>
+          <span className={`inline-block p-3 rounded-xl max-w-[80%] ${msg.role === 'user' ? 'bg-[#DC143C] text-white' : 'bg-[#0A0E1A] text-gray-300 border border-white/10'}`}>
+            {msg.text}
+          </span>
+        </div>
+      ))}
+      {aiLoading && <p className="text-gray-500 text-sm animate-pulse">AI is thinking...</p>}
+    </div>
+
+    <form onSubmit={handleAiChat} className="flex gap-2">
+      <input 
+        type="text" 
+        value={chatMessage}
+        onChange={(e) => setChatMessage(e.target.value)}
+        placeholder="e.g., What if the car still won't charge after reset?"
+        className="flex-1 bg-[#050814] border border-white/10 rounded-xl p-3 text-white outline-none focus:border-[#DC143C]"
+      />
+      <button type="submit" className="bg-[#DC143C] px-6 py-3 rounded-xl font-bold hover:bg-[#003893] transition-colors">
+        Send
+      </button>
+    </form>
+  </div>
+  
     </div>
   );
 }

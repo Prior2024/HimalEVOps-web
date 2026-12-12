@@ -18,15 +18,14 @@ export default function LoginPage() {
     setError("");
 
     try {
-      // Direct connection to the Live Render Backend
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
-  method: "POST",
-  headers: { 
-    "Content-Type": "application/json",
-    "Accept": "application/json"
-  },
-  body: JSON.stringify({ email, password }),
-});
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
       const data = await response.json();
 
@@ -35,6 +34,7 @@ export default function LoginPage() {
         localStorage.setItem("user", JSON.stringify(data.user));
         router.push("/dashboard");
       } else {
+        // Immediate error display
         setError(data.detail || "Invalid credentials");
         setLoading(false);
       }
